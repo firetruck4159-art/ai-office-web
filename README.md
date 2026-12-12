@@ -4,6 +4,9 @@
 서버는 [ai-office-relay](https://github.com/firetruck4159-art/ai-office-relay)(Render)가 맡고,
 이 저장소는 **GitHub Pages 정적 페이지**입니다. 빌드 없음, 파일 4개면 끝.
 
+> **현재 반영 상태 (2026-12-13)** — `config.js`에 실제 값 반영 완료(커밋 `2466048`).
+> `RELAY_URL=https://ai-office-relay-r08j.onrender.com` · `/api/health` **HTTP 200** · Pages 자산 4종 모두 200 · Google 로그인 창 `origin_mismatch` 없이 열림.
+
 ```
 index.html     화면
 styles.css     스타일(390px 모바일 우선)
