@@ -8,8 +8,8 @@
  * 이 파일은 공개 저장소(GitHub Pages)에 그대로 올라갑니다.
  */
 window.AI_OFFICE_CONFIG = {
-  GOOGLE_CLIENT_ID: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
-  RELAY_URL: "https://YOUR-RELAY.onrender.com",
+  GOOGLE_CLIENT_ID: "240447720980-473a1e2ti6gsd2m96oqd921rllpoteom.apps.googleusercontent.com",
+  RELAY_URL: "https://ai-office-relay-r08j.onrender.com",
   POLL_INTERVAL_MS: 25000,
   DEFAULT_MEETING_TURNS: 4,
 };
