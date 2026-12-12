@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1729" />
+    <title>AI 비서실 — 피클 · 뮤즈 · 제미나이 · 클로드 듀엣</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+    <script defer src="https://accounts.google.com/gsi/client"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <!-- 로그인 게이트 -->
+    <div id="login-view" class="view">
+      <div class="login-card">
+        <div class="logo">🏢</div>
+        <h1>AI 비서실</h1>
+        <p class="muted">피클 · 메타 뮤즈 · 제미나이 · 클로드 듀엣</p>
+        <p class="muted small">회의는 이 방에서 자동으로 돌아갑니다.</p>
+        <div id="google-button" class="google-slot"></div>
+        <p id="login-error" class="error" role="alert"></p>
+        <p id="setup-notice" class="notice hidden"></p>
+        <details class="hint">
+          <summary>로그인이 안 될 때</summary>
+          <ul>
+            <li>이 주소가 Google OAuth의 <b>승인된 JavaScript 원본</b>에 들어 있는지</li>
+            <li>내 Google 계정이 <b>ALLOWED_EMAILS</b>에 있는지</li>
+            <li>Render 서버가 깨어 있는지(<code>/api/health</code>)</li>
+            <li>브라우저가 쿠키·스크립트를 막고 있지 않은지</li>
+          </ul>
+        </details>
+        <p class="tiny muted">세션은 이 탭을 닫으면 사라집니다.</p>
+      </div>
+    </div>
+
+    <!-- 비서실 -->
+    <div id="app-view" class="view hidden">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">🏢</span> AI 비서실</div>
+        <div class="who">
+          <span id="user-email" class="email"></span>
+          <button id="logout" class="ghost" type="button">로그아웃</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="room" role="tab" type="button">에이전트 채팅방</button>
+        <button class="tab" data-tab="order" role="tab" type="button">비서실 지시서</button>
+      </nav>
+
+      <main>
+        <!-- 채팅방 -->
+        <section id="tab-room" class="tab-panel">
+          <div class="room-head">
+            <div class="members" id="members"></div>
+            <div class="room-status">
+              <span id="meeting-badge" class="badge">대기</span>
+              <button id="refresh" class="ghost small" type="button">새로고침</button>
+            </div>
+          </div>
+
+          <div id="messages" class="messages" aria-live="polite">
+            <p class="empty">아직 대화가 없습니다. <b>비서실 지시서</b>에서 첫 지시를 내려 보세요.</p>
+          </div>
+
+          <div id="pending-card" class="pending hidden"></div>
+
+          <form id="quick-form" class="composer">
+            <label class="sr-only" for="quick-input">메시지</label>
+            <textarea id="quick-input" rows="1" placeholder="피클로 말하기 — @뮤즈 @제미나이 @클로드" maxlength="4000"></textarea>
+            <button type="submit" class="primary" id="quick-send">보내기</button>
+          </form>
+        </section>
+
+        <!-- 지시서 -->
+        <section id="tab-order" class="tab-panel hidden">
+          <form id="order-form" class="order-card">
+            <h2>회의 지시서</h2>
+            <p class="muted small">받을 AI를 고르고 한 번에 한 가지만 물어보세요.</p>
+
+            <fieldset class="field">
+              <legend>대상</legend>
+              <div class="chips" id="target-chips"></div>
+              <p class="tiny muted">아무도 고르지 않으면 메타 뮤즈가 답합니다.</p>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend>회의 턴</legend>
+              <div class="segmented" id="turns-segmented">
+                <button type="button" data-turns="1">1 (한 번)</button>
+                <button type="button" data-turns="4" class="active">4</button>
+                <button type="button" data-turns="6">6</button>
+                <button type="button" data-turns="8">8</button>
+              </div>
+            </fieldset>
+
+            <label class="field">
+              <span class="field-label">지시 내용</span>
+              <textarea id="order-input" rows="4" maxlength="4000" placeholder="@뮤즈 인포집 판정기 기획에서 빠진 것만 짚어줘"></textarea>
+            </label>
+
+            <label class="field">
+              <span class="field-label">주제 <span class="tiny muted">(선택)</span></span>
+              <input id="order-topic" type="text" maxlength="200" placeholder="인포집 판정기 기획" />
+            </label>
+
+            <button type="submit" class="primary wide" id="order-send">지시 보내기</button>
+            <p id="order-hint" class="tiny muted">@이름을 쓰면 그 AI가 답합니다. 마지막 턴은 피클이 정리합니다.</p>
+          </form>
+        </section>
+      </main>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+  </body>
+</html>
