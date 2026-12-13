@@ -128,7 +128,8 @@ main { flex: 1; padding: 12px 14px 8px; }
   background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 10px 12px; margin-bottom: 12px;
 }
-.members { display: flex; gap: 10px; }
+.members { display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.members::-webkit-scrollbar { display: none; }
 .member { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 46px; }
 .avatar {
   width: 32px; height: 32px; border-radius: 50%;
@@ -268,8 +269,10 @@ details.fold[open] > summary::before { content: "▾ "; }
   main { padding: 10px 12px 6px; }
   .email { max-width: 38vw; }
   .room-head { padding: 8px 10px; }
-  .member { width: 40px; }
-  .member .name { font-size: 9.5px; }
+  .members { gap: 6px; }
+  .member { width: 38px; }
+  .member .name { font-size: 9px; }
+  .room-status { gap: 6px; }
   .bubble { font-size: 14px; padding: 9px 11px; }
   .composer { padding: 8px 10px calc(8px + var(--safe-bottom)); }
   .composer textarea { font-size: 16px; } /* iOS 자동 확대 방지 */
