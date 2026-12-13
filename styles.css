@@ -16,6 +16,7 @@
   --muse: #7048e8;
   --gemini: #1c7ed6;
   --duet: #c77d1a;
+  --instinct: #e03131;
   --radius: 16px;
   --radius-sm: 12px;
   --shadow: 0 10px 30px rgba(15, 23, 41, 0.08);
@@ -137,6 +138,8 @@ main { flex: 1; padding: 12px 14px 8px; }
 .avatar.muse { background: var(--muse); }
 .avatar.gemini { background: var(--gemini); }
 .avatar.claude_duet { background: var(--duet); }
+.avatar.instinct { background: var(--instinct); }
+.avatar.emergency { box-shadow: 0 0 0 2px rgba(224, 49, 49, 0.18); }
 .member .name { font-size: 10px; color: var(--ink-soft); white-space: nowrap; }
 .room-status { display: flex; align-items: center; gap: 8px; }
 .badge {
@@ -234,6 +237,10 @@ details.fold[open] > summary::before { content: "▾ "; }
   padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
 }
 .chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+.chip-note {
+  font-size: 10px; font-weight: 700; color: #c92a2a; background: #ffe3e3;
+  border-radius: 999px; padding: 1px 5px;
+}
 .chip[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: #1638a8; }
 .segmented { display: flex; gap: 6px; }
 .segmented button {

@@ -17,11 +17,13 @@
     muse: { label: "메타 뮤즈", emoji: "🎭" },
     gemini: { label: "제미나이", emoji: "✨" },
     claude_duet: { label: "클로드 듀엣", emoji: "🎻" },
+    // 비상 호출 전용 — 평소 회의엔 끼지 않고 @인스팅트 로 부를 때만 들어온다.
+    instinct: { label: "인스팅트", emoji: "🛎️", emergency: true },
   };
-  const TARGETS = ["muse", "gemini", "claude_duet"];
+  const TARGETS = ["muse", "gemini", "claude_duet", "instinct"];
 
   const MENTION_RE =
-    /@\s*(피클|뮤즈|메타\s?뮤즈|제미나이|제미니|클로드\s?듀엣|클로드|듀엣|pickle|muse|gemini|claude\s?duet|claude|duet)/gi;
+    /@\s*(피클|뮤즈|메타\s?뮤즈|제미나이|제미니|클로드\s?듀엣|클로드|듀엣|인스팅트|pickle|muse|gemini|claude\s?duet|claude|duet|instinct)/gi;
 
   const state = {
     session: null,
@@ -283,12 +285,11 @@
   function renderMembers() {
     const box = $("#members");
     box.innerHTML = Object.keys(AGENTS)
-      .map(
-        (key) =>
-          `<div class="member"><div class="avatar ${key}">${AGENTS[key].emoji}</div><span class="name">${
-            key === "claude_duet" ? "클로드" : AGENTS[key].label
-          }</span></div>`
-      )
+      .map((key) => {
+        const shortName = key === "claude_duet" ? "클로드" : AGENTS[key].label;
+        const emergency = AGENTS[key].emergency ? " emergency" : "";
+        return `<div class="member"${AGENTS[key].emergency ? ' title="비상 호출 전용 — @인스팅트 로 부를 때만 답합니다"' : ""}><div class="avatar ${key}${emergency}">${AGENTS[key].emoji}</div><span class="name">${shortName}</span></div>`;
+      })
       .join("");
   }
 
@@ -468,9 +469,10 @@
     const box = $("#target-chips");
     box.innerHTML = TARGETS.map((key) => {
       const on = state.prefs.targets.includes(key);
+      const note = AGENTS[key].emergency ? `<span class="chip-note">비상</span>` : "";
       return `<button type="button" class="chip" data-target="${key}" aria-pressed="${on}">
         <span class="dot" style="background:var(--${key === "claude_duet" ? "duet" : key})"></span>
-        ${AGENTS[key].label}
+        ${AGENTS[key].label}${note}
       </button>`;
     }).join("");
     $$(".chip", box).forEach((chip) => {

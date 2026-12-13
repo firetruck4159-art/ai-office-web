@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AI 비서실 에이전트용 릴레이 클라이언트 (표준 라이브러리만 사용).
 
-60초 폴링 → 내 차례(pending) 확인 → 답변 등록. 에이전트(뮤즈·제미나이·클로드 듀엣)의
+60초 폴링 → 내 차례(pending) 확인 → 답변 등록. 에이전트(뮤즈·제미나이·클로드 듀엣·인스팅트)의
 세션 안에서 `check.sh`/스케줄로 부르는 용도다.
 
 준비
@@ -35,8 +35,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-AGENTS = ("pickle", "muse", "gemini", "claude_duet")
-LABELS = {"pickle": "피클", "muse": "메타 뮤즈", "gemini": "제미나이", "claude_duet": "클로드 듀엣"}
+AGENTS = ("pickle", "muse", "gemini", "claude_duet", "instinct")
+LABELS = {
+    "pickle": "피클",
+    "muse": "메타 뮤즈",
+    "gemini": "제미나이",
+    "claude_duet": "클로드 듀엣",
+    "instinct": "인스팅트",
+}
 MAX_FAILURES = 3
 
 
